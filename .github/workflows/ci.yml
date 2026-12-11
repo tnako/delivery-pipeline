@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: docs gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify PIPELINE.md conventions
+        run: |
+          test -f PIPELINE.md
+          grep -q "PEER REVIEW: APPROVED" PIPELINE.md
+          grep -q "PEER REVIEW: CHANGES REQUESTED" PIPELINE.md
+          grep -q "Merge gate" PIPELINE.md
+          grep -q "Release gate" PIPELINE.md
